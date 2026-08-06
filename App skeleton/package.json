@@ -1,0 +1,15 @@
+{
+    "name": "civic-dashboard-api",
+    "version": "1.0.0",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "test": "node test/automated_test.js",
+        "manual-test": "node test/test_avg.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "node-fetch": "^2.6.7"
+    }
+}

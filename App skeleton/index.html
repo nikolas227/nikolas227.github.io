@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civic Data Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="title-group">
+          <h1>Civic Pulse</h1>
+          <p>Interactive insights for community services and public works.</p>
+        </div>
+        <button id="refreshBtn" class="pill" type="button">Refresh data</button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <h2>Open the city’s story through live civic indicators</h2>
+          <p>Track service requests, public safety activity, transit reliability, and budget allocation in one clear view.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="pill">Export report</button>
+          <button class="pill" style="background: linear-gradient(90deg, #34d399, #14b8a6);">Share snapshot</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="label">Open requests</div>
+          <div class="value" id="requestsValue">1,248</div>
+        </article>
+        <article class="stat-card">
+          <div class="label">Avg. response</div>
+          <div class="value" id="responseValue">2.4h</div>
+        </article>
+        <article class="stat-card">
+          <div class="label">Transit uptime</div>
+          <div class="value" id="uptimeValue">94%</div>
+        </article>
+        <article class="stat-card">
+          <div class="label">Budget used</div>
+          <div class="value" id="budgetValue">68%</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>District comparison</h3>
+            <select id="metricSelect">
+              <option value="requests">Service requests</option>
+              <option value="response">Response time</option>
+              <option value="budget">Budget usage</option>
+            </select>
+          </div>
+          <svg id="chart" viewBox="0 0 420 220" role="img" aria-label="Bar chart of civic metrics"></svg>
+          <div class="legend">
+            <span><i class="dot" style="background:#4cc9f0"></i> Current quarter</span>
+            <span><i class="dot" style="background:#7b61ff"></i> Prior quarter</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Recent highlights</h3>
+          </div>
+          <ul class="highlights" id="highlightsList"></ul>
+        </article>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+    <section class="search-section">
+  <h2>Search Your City</h2>
+  <p>Find civic data, public services, and community information for your city.</p>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="citySearch"
+      placeholder="Enter your city..."
+    />
+    <button onclick="searchCity()">Search</button>
+  </div>
+
+  <div id="searchResult" class="search-result">
+    Search for a city to view civic information.
+  </div>
+</section>
+  </body>
+</html>
